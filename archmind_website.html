@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ARCHMIND — архитектура, дизайн и пространство. Проектирование зданий и интерьеров.">
+<title>ARCHMIND — Architecture & Design</title>
+<style>
+:root{--ink:#20211f;--paper:#f3f1ec;--muted:#777870;--accent:#a6a18f;--line:rgba(32,33,31,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:24px;font-weight:800;letter-spacing:.16em}.logo span{font-weight:300;color:var(--muted)}
+nav{display:flex;gap:34px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}nav a:hover{opacity:.55}
+.menu{display:none;background:none;border:0;font-size:24px}
+.hero{min-height:690px;display:grid;grid-template-columns:1fr 1.1fr;gap:54px;align-items:center;padding:70px 0}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(52px,7vw,98px);line-height:.91;letter-spacing:-.075em;font-weight:500;margin:26px 0 30px}
+.hero p{max-width:390px;color:#686a63;font-size:15px;line-height:1.8}
+.cta{display:inline-flex;align-items:center;gap:22px;margin-top:28px;padding:17px 20px;border:1px solid var(--ink);font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+.cta:hover{background:var(--ink);color:white}.arrow{font-size:18px}
+.hero-image{height:570px;position:relative;overflow:hidden;background:#c9c7bd}
+.hero-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72)}
+.image-note{position:absolute;bottom:20px;left:20px;color:white;font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.section{padding:100px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:42px}
+h2{font-size:clamp(36px,5vw,62px);font-weight:400;letter-spacing:-.06em;margin:14px 0 0}
+.section-head p{max-width:300px;color:var(--muted);font-size:13px;line-height:1.7}
+.projects{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+.project{min-width:0}.project img{width:100%;height:440px;object-fit:cover;display:block;filter:saturate(.75)}
+.project:nth-child(2){margin-top:100px}.project:nth-child(2) img{height:340px}
+.project-meta{display:flex;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}
+.project-meta strong{font-size:14px;font-weight:500}.project-meta span{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px}
+.service{background:var(--paper);padding:30px;min-height:220px}.service small{color:var(--muted);letter-spacing:.12em}.service h3{font-size:21px;font-weight:400;margin:44px 0 12px}.service p{font-size:13px;line-height:1.7;color:var(--muted);max-width:290px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.about img{width:100%;height:480px;object-fit:cover;filter:saturate(.65)}
+.about-copy p{color:#686a63;font-size:14px;line-height:1.9;max-width:470px}.statrow{display:flex;gap:44px;margin-top:38px}.stat strong{display:block;font-size:36px;font-weight:400;letter-spacing:-.05em}.stat span{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.contact{background:#242622;color:#f3f1ec;padding:90px 0;margin-top:20px}.contact-inner{display:flex;justify-content:space-between;align-items:end;gap:40px}.contact h2{max-width:650px}.contact p{color:#b4b5ad;line-height:1.8;font-size:13px}.contact .cta{border-color:#f3f1ec}.contact .cta:hover{background:#f3f1ec;color:#242622}
+footer{padding:25px 0;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){.wrap{width:min(100% - 36px,1240px)}header{height:70px}nav{display:none}.menu{display:block}.hero{grid-template-columns:1fr;padding:55px 0;gap:34px;min-height:0}.hero-image{height:390px}h1{font-size:clamp(56px,15vw,82px)}.section{padding:70px 0}.section-head{display:block}.section-head p{margin-top:20px}.projects{grid-template-columns:1fr}.project:nth-child(2){margin-top:10px}.project img,.project:nth-child(2) img{height:330px}.services{grid-template-columns:1fr}.service{min-height:180px}.service h3{margin-top:28px}.about{grid-template-columns:1fr;gap:35px}.about img{height:350px}.contact-inner{display:block}.contact .cta{margin-top:20px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="#">ARCH<span>MIND</span></a>
+  <nav><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#contact">Контакты</a></nav>
+  <button class="menu" aria-label="Открыть меню" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">☰</button>
+</header>
+<main>
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">Архитектура · Дизайн · Пространство</div>
+    <h1>Форма<br>следует<br>за идеей.</h1>
+    <p>ARCHMIND — архитектурная студия, создающая выразительные пространства на пересечении функциональности, контекста и современной эстетики.</p>
+    <a class="cta" href="#projects">Смотреть проекты <span class="arrow">↗</span></a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Современная архитектура и минималистичный интерьер">
+    <div class="image-note">Архитектура как искусство повседневности</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" id="projects"><div><div class="eyebrow">01 / Избранное</div><h2>Избранные проекты</h2></div><p>Каждый проект — самостоятельный ответ на особенности места, задачи и образ жизни.</p></div>
+    <div class="projects">
+      <article class="project"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Современный интерьер"><div class="project-meta"><strong>Private Residence</strong><span>Жилой интерьер · 2025</span></div></article>
+      <article class="project"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85" alt="Минималистичный жилой дом"><div class="project-meta"><strong>Courtyard House</strong><span>Частная архитектура · 2024</span></div></article>
+    </div>
+  </div>
+</section>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="eyebrow">02 / Компетенции</div><h2>От концепции<br>до реализации.</h2>
+    <div class="services">
+      <article class="service"><small>01 — ARCHITECTURE</small><h3>Архитектурное проектирование</h3><p>Концепции, эскизные и рабочие проекты жилых и общественных зданий.</p></article>
+      <article class="service"><small>02 — INTERIOR</small><h3>Дизайн интерьера</h3><p>Целостные интерьерные решения, в которых материал, свет и функция работают вместе.</p></article>
+      <article class="service"><small>03 — VISUALIZATION</small><h3>3D-визуализация</h3><p>Фотореалистичная подача архитектуры для ясного представления будущего пространства.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section" id="about">
+  <div class="wrap about">
+    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85" alt="Архитектурное пространство с натуральными материалами">
+    <div class="about-copy"><div class="eyebrow">03 / Философия</div><h2>Меньше шума.<br>Больше смысла.</h2><p>Мы рассматриваем архитектуру как инструмент формирования качественной среды. В основе нашего подхода — внимательное изучение контекста, точность пропорций, честность материалов и уважение к человеку.</p><p>Наша цель — создавать пространства, которые остаются актуальными за пределами краткосрочных тенденций.</p><div class="statrow"><div class="stat"><strong>01</strong><span>Идея в основе</span></div><div class="stat"><strong>360°</strong><span>Целостный подход</span></div></div></div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="wrap contact-inner"><div><div class="eyebrow">04 / Начнём диалог</div><h2>Есть идея?<br>Давайте создадим пространство.</h2><p>Расскажите о вашем проекте — обсудим задачу и возможные решения.</p></div><a class="cta" href="mailto:hello@archmind.studio">Связаться с нами <span class="arrow">↗</span></a></div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 ARCHMIND</span><span>Architecture · Design · Visualization</span><span>Made with intention.</span></footer>
+</body>
+</html>
